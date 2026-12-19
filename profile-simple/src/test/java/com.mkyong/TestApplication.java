@@ -1,40 +1,36 @@
 package com.mkyong;
 
-import org.junit.After;
-import org.junit.Rule;
-import org.junit.Test;
-import org.springframework.boot.test.rule.OutputCapture;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ExtendWith(OutputCaptureExtension.class)
 public class TestApplication {
 
-    @Rule
-    public OutputCapture outputCapture = new OutputCapture();
-
     @Test
-    public void testDefaultProfile() {
+    public void testDefaultProfile(CapturedOutput output) {
         Application.main(new String[0]);
-        String output = this.outputCapture.toString();
-        assertThat(output).contains("Today is sunny day!");
+        assertThat(output.getOut()).contains("Today is sunny day!");
     }
 
     @Test
-    public void testRainingProfile() {
+    public void testRainingProfile(CapturedOutput output) {
         System.setProperty("spring.profiles.active", "raining");
         Application.main(new String[0]);
-        String output = this.outputCapture.toString();
-        assertThat(output).contains("Today is raining day!");
+        assertThat(output.getOut()).contains("Today is raining day!");
     }
 
     @Test
-    public void testRainingProfile_withDoption() {
+    public void testRainingProfile_withDoption(CapturedOutput output) {
         Application.main(new String[]{"--spring.profiles.active=raining"});
-        String output = this.outputCapture.toString();
-        assertThat(output).contains("Today is raining day!");
+        assertThat(output.getOut()).contains("Today is raining day!");
     }
 
-    @After
+    @AfterEach
     public void after() {
         System.clearProperty("spring.profiles.active");
     }

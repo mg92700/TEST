@@ -62,13 +62,13 @@ public class JdbcBookRepository implements BookRepository {
     public Optional<Book> findById(Long id) {
         return jdbcTemplate.queryForObject(
                 "select * from books where id = ?",
-                new Object[]{id},
                 (rs, rowNum) ->
                         Optional.of(new Book(
                                 rs.getLong("id"),
                                 rs.getString("name"),
                                 rs.getBigDecimal("price")
-                        ))
+                        )),
+                id
         );
     }
 
@@ -76,13 +76,13 @@ public class JdbcBookRepository implements BookRepository {
     public List<Book> findByNameAndPrice(String name, BigDecimal price) {
         return jdbcTemplate.query(
                 "select * from books where name like ? and price <= ?",
-                new Object[]{"%" + name + "%", price},
                 (rs, rowNum) ->
                         new Book(
                                 rs.getLong("id"),
                                 rs.getString("name"),
                                 rs.getBigDecimal("price")
-                        )
+                        ),
+                "%" + name + "%", price
         );
     }
 
@@ -90,8 +90,8 @@ public class JdbcBookRepository implements BookRepository {
     public String getNameById(Long id) {
         return jdbcTemplate.queryForObject(
                 "select name from books where id = ?",
-                new Object[]{id},
-                String.class
+                String.class,
+                id
         );
     }
 
