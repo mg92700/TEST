@@ -4,6 +4,7 @@ import com.mkyong.reactive.model.Comment;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
@@ -12,10 +13,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // junit 4
-//@RunWith(SpringRunner.class)
-//@ExtendWith(SpringExtension.class)
+////@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-//@AutoConfigureWebTestClient(timeout = "10000")//10 seconds
+@AutoConfigureWebTestClient(timeout = "10000")//10 seconds
 public class TestCommentWebApplication {
 
     @Autowired

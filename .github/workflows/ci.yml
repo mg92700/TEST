@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - email
+          - externalize-config-properties-yaml
+          - logging-log4j2
+          - logging-slf4j-logback
+          - profile-properties
+          - profile-simple
+          - profile-yaml
+          - spring-data-jpa-mysql
+          - spring-data-jpa-postgresql
+          - spring-data-jpa
+          - spring-jdbc
+          - spring-rest-error-handling
+          - spring-rest-hello-world
+          - spring-rest-security
+          - spring-rest-validation
+          - testing-junit5-mockito
+          - web-thymeleaf-war
+          - web-thymeleaf
+          - webflux-thymeleaf-serversentevent
+          - webflux-thymeleaf
+          - yaml-simple
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # compile le code et les tests ; les modules MySQL, PostgreSQL et e-mail ont besoin de services externes pour leurs tests
+      - name: Compilation
+        run: mvn -B -ntp -f ${{ matrix.module }}/pom.xml test-compile

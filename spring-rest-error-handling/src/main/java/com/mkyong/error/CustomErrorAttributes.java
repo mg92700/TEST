@@ -1,6 +1,7 @@
 package com.mkyong.error;
 
-import org.springframework.boot.web.servlet.error.DefaultErrorAttributes;
+import org.springframework.boot.web.error.ErrorAttributeOptions;
+import org.springframework.boot.webmvc.error.DefaultErrorAttributes;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.WebRequest;
 
@@ -15,17 +16,17 @@ public class CustomErrorAttributes extends DefaultErrorAttributes {
     private static final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
 
     @Override
-    public Map<String, Object> getErrorAttributes(WebRequest webRequest, boolean includeStackTrace) {
+    public Map<String, Object> getErrorAttributes(WebRequest webRequest, ErrorAttributeOptions options) {
 
         // Let Spring handle the error first, we will modify later :)
-        Map<String, Object> errorAttributes = super.getErrorAttributes(webRequest, includeStackTrace);
+        Map<String, Object> errorAttributes = super.getErrorAttributes(webRequest, options);
 
         // format & update timestamp
         Object timestamp = errorAttributes.get("timestamp");
-        if (timestamp == null) {
-            errorAttributes.put("timestamp", dateFormat.format(new Date()));
+        if (timestamp instanceof Date date) {
+            errorAttributes.put("timestamp", dateFormat.format(date));
         } else {
-            errorAttributes.put("timestamp", dateFormat.format((Date) timestamp));
+            errorAttributes.put("timestamp", dateFormat.format(new Date()));
         }
 
         // insert a new key
