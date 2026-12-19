@@ -44,6 +44,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      # compile le code et les tests ; les modules MySQL, PostgreSQL et e-mail ont besoin de services externes pour leurs tests
-      - name: Compilation
-        run: mvn -B -ntp -f ${{ matrix.module }}/pom.xml test-compile
+      # compile et lance les tests ; MySQL et PostgreSQL tournent dans Testcontainers (Docker est fourni par ubuntu-latest)
+      - name: Build et tests
+        run: mvn -B -ntp -f ${{ matrix.module }}/pom.xml verify
