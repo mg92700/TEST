@@ -50,7 +50,7 @@ public class BookControllerTest {
 
         mockMvc.perform(get("/books/1"))
                 /*.andDo(print())*/
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.name", is("Book Name")))
@@ -71,7 +71,7 @@ public class BookControllerTest {
         when(mockRepository.findAll()).thenReturn(books);
 
         mockMvc.perform(get("/books"))
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].id", is(1)))
@@ -120,7 +120,7 @@ public class BookControllerTest {
         mockMvc.perform(put("/books/1")
                 .content(om.writeValueAsString(updateBook))
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON))
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", is(1)))
                 .andExpect(jsonPath("$.name", is("ABC")))
@@ -139,7 +139,7 @@ public class BookControllerTest {
         mockMvc.perform(patch("/books/1")
                 .content(patchInJson)
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON))
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
 
         verify(mockRepository, times(1)).findById(1L);
