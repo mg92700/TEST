@@ -57,7 +57,7 @@ public class BookControllerRestTemplateTest {
         ResponseEntity<String> response = restTemplate.getForEntity("/books/1", String.class);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(MediaType.APPLICATION_JSON_UTF8, response.getHeaders().getContentType());
+        assertEquals(MediaType.APPLICATION_JSON, response.getHeaders().getContentType());
 
         JSONAssert.assertEquals(expected, response.getBody(), false);
 
